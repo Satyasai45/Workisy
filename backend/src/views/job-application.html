@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Job - Workisy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .form-input { 
+            transition: all 0.3s ease; 
+            display: block;
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+            font-size: 16px;
+        }
+        .form-input:focus { 
+            transform: translateY(-2px); 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+        .form-section {
+            margin-bottom: 24px;
+        }
+        .required {
+            color: #ef4444;
+        }
+        .job-description {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 8px;
+            line-height: 1.6;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .job-description strong {
+            color: #1e40af;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen py-8">
+    <div class="max-w-4xl mx-auto px-4">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-white mb-2">Apply for Position</h1>
+            <p class="text-white/80">Complete the form below to submit your application</p>
+        </div>
+
+        <!-- Job Details Card -->
+        <div class="bg-white rounded-2xl shadow-2xl mb-8 p-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Job Details</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Job Title</label>
+                    <p class="text-gray-900 font-medium" id="jobTitle">Loading...</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Company</label>
+                    <p class="text-gray-900 font-medium" id="company">Loading...</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Location</label>
+                    <p class="text-gray-900 font-medium" id="location">Loading...</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Experience Level</label>
+                    <p class="text-gray-900 font-medium" id="experienceLevel">Loading...</p>
+                </div>
+            </div>
+            <div class="mt-4">
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Description</label>
+                <div id="description" class="job-description">Loading...</div>
+            </div>
+        </div>
+
+        <!-- Application Form -->
+        <div class="bg-white rounded-2xl shadow-2xl p-8">
+            <form id="applicationForm" class="space-y-6" enctype="multipart/form-data">
+                <!-- Hidden fields to store job data -->
+                <input type="hidden" id="jobId" name="jobId" value="">
+                <input type="hidden" id="jobTitleHidden" name="jobTitle" value="">
+                <input type="hidden" id="companyHidden" name="company" value="">
+                
+                <!-- Personal Information Section -->
+                <div class="form-section">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Personal Information</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="form-label">First Name <span class="required">*</span></label>
+                            <input type="text" name="firstName" required class="form-input" placeholder="Enter your first name">
+                        </div>
+                        <div>
+                            <label class="form-label">Last Name <span class="required">*</span></label>
+                            <input type="text" name="lastName" required class="form-input" placeholder="Enter your last name">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                        <div>
+                            <label class="form-label">Email Address <span class="required">*</span></label>
+                            <input type="email" name="email" required class="form-input" placeholder="Enter your email">
+                        </div>
+                        <div>
+                            <label class="form-label">Phone Number <span class="required">*</span></label>
+                            <input type="tel" name="phone" required class="form-input" placeholder="Enter your phone number">
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <label class="form-label">Current Location <span class="required">*</span></label>
+                        <input type="text" name="currentLocation" required class="form-input" placeholder="Enter your current location">
+                    </div>
+                </div>
+
+                <!-- Professional Information Section -->
+                <div class="form-section">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Professional Information</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="form-label">Years of Experience</label>
+                            <input type="number" name="yearsOfExperience" class="form-input" placeholder="Years of experience" min="0">
+                        </div>
+                        <div>
+                            <label class="form-label">Salary Expectation (₹)</label>
+                            <input type="number" name="salaryExpectation" class="form-input" placeholder="Expected salary" min="0">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                        <div>
+                            <label class="form-label">Notice Period</label>
+                            <select name="noticePeriod" class="form-input">
+                                <option value="">Select notice period</option>
+                                <option value="Immediate">Immediate</option>
+                                <option value="15 days">15 days</option>
+                                <option value="1 month">1 month</option>
+                                <option value="2 months">2 months</option>
+                                <option value="3 months">3 months</option>
+                                <option value="More than 3 months">More than 3 months</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">Available Start Date</label>
+                            <input type="date" name="startDate" class="form-input">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills and Portfolio Section -->
+                <div class="form-section">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Skills & Portfolio</h3>
+                    <div class="mb-4">
+                        <label class="form-label">Key Skills</label>
+                        <textarea name="keySkills" rows="3" class="form-input" placeholder="List your key skills (comma separated)"></textarea>
+                    </div>
+                    <div>
+                        <label class="form-label">Portfolio URL</label>
+                        <input type="url" name="portfolioUrl" class="form-input" placeholder="https://your-portfolio.com">
+                    </div>
+                </div>
+
+                <!-- Cover Letter Section -->
+                <div class="form-section">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Cover Letter</h3>
+                    <div>
+                        <label class="form-label">Cover Letter</label>
+                        <textarea name="coverLetter" rows="4" class="form-input" placeholder="Write your cover letter here..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Resume Section -->
+                <div class="form-section">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Resume</h3>
+                    <div>
+                        <label class="form-label">Resume <span class="required">*</span></label>
+                        <input type="file" name="resume" required accept=".pdf,.doc,.docx" class="form-input">
+                        <p class="text-sm text-gray-500 mt-2">Accepted formats: PDF, DOC, DOCX (Max 10MB)</p>
+                    </div>
+                </div>
+
+                <!-- Preferences Section -->
+                <div class="form-section">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Work Preferences</h3>
+                    <div class="flex items-center">
+                        <input type="checkbox" name="remoteWork" id="remoteWork" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                        <label for="remoteWork" class="ml-2 text-sm font-semibold text-gray-700">Open to remote work</label>
+                    </div>
+                </div>
+
+                <div id="errorMessage" class="hidden bg-red-50 border border-red-200 rounded-xl p-4">
+                    <p class="text-red-600 text-sm"></p>
+                </div>
+
+                <div id="successMessage" class="hidden bg-green-50 border border-green-200 rounded-xl p-4">
+                    <p class="text-green-600 text-sm"></p>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="flex justify-center pt-6">
+                    <button type="submit" id="submitBtn" class="px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl hover:from-blue-700 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl font-semibold">
+                        Submit Application
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const jobSlug = '{{JOB_SLUG}}';
+        const jobId = '{{JOB_ID}}';
+        
+        // Load job details from ATS API
+        async function loadJobDetails() {
+            console.log('Loading job details for jobId:', jobId);
+            console.log('Job slug:', jobSlug);
+            
+            try {
+                // Fetch job data from ATS API
+                console.log('Fetching job data from ATS API...');
+                const response = await fetch('https://atsapi.workisy.in/api/jobs/get-jobs');
+                console.log('API Response status:', response.status);
+                
+                if (!response.ok) {
+                    throw new Error(`API responded with status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                console.log('API Response data:', data);
+                
+                if (data && data.jobs && Array.isArray(data.jobs)) {
+                    // Find the specific job by ID
+                    const job = data.jobs.find(j => j.id == jobId);
+                    console.log('Found job:', job);
+                    
+                    if (job) {
+                        // Populate form with real job data from ATS API
+                        document.getElementById('jobTitle').textContent = job.title || 'N/A';
+                        document.getElementById('company').textContent = job.company || 'N/A';
+                        document.getElementById('location').textContent = job.fullLocation || job.city || 'N/A';
+                        document.getElementById('experienceLevel').textContent = job.experienceLevel || 'N/A';
+                        
+                        // Create comprehensive job description with all details
+                        let fullDescription = '';
+                        if (job.description) {
+                            fullDescription += `<strong>Job Description:</strong><br>${job.description}<br><br>`;
+                        }
+                        if (job.requirements) {
+                            fullDescription += `<strong>Requirements:</strong><br>${job.requirements}<br><br>`;
+                        }
+                        if (job.requiredSkills) {
+                            fullDescription += `<strong>Required Skills:</strong><br>${job.requiredSkills}<br><br>`;
+                        }
+                        if (job.benefits) {
+                            fullDescription += `<strong>Benefits:</strong><br>${job.benefits}<br><br>`;
+                        }
+                        if (job.salaryMin && job.salaryMax) {
+                            fullDescription += `<strong>Salary Range:</strong> ₹${job.salaryMin} - ₹${job.salaryMax} LPA<br><br>`;
+                        }
+                        if (job.jobType) {
+                            fullDescription += `<strong>Job Type:</strong> ${job.jobType}<br><br>`;
+                        }
+                        if (job.workType) {
+                            fullDescription += `<strong>Work Type:</strong> ${job.workType}<br><br>`;
+                        }
+                        if (job.department) {
+                            fullDescription += `<strong>Department:</strong> ${job.department}<br><br>`;
+                        }
+                        if (job.recruiter) {
+                            fullDescription += `<strong>Recruiter:</strong> ${job.recruiter}<br><br>`;
+                        }
+                        if (job.email) {
+                            fullDescription += `<strong>Contact Email:</strong> ${job.email}`;
+                        }
+                        
+                        document.getElementById('description').innerHTML = fullDescription || 'No description available';
+                        
+                        // Also populate hidden form fields with job data for submission
+                        const hiddenJobId = document.getElementById('jobId');
+                        if (hiddenJobId) hiddenJobId.value = job.id;
+                        
+                        const hiddenJobTitle = document.getElementById('jobTitleHidden');
+                        if (hiddenJobTitle) hiddenJobTitle.value = job.title;
+                        
+                        const hiddenCompany = document.getElementById('companyHidden');
+                        if (hiddenCompany) hiddenCompany.value = job.company;
+                        
+                        console.log('Job details loaded successfully from API:', {
+                            id: job.id,
+                            title: job.title,
+                            company: job.company,
+                            fullLocation: job.fullLocation,
+                            experienceLevel: job.experienceLevel,
+                            salaryMin: job.salaryMin,
+                            salaryMax: job.salaryMax,
+                            jobType: job.jobType,
+                            workType: job.workType,
+                            department: job.department
+                        });
+                        return;
+                    }
+                }
+                
+                // If job not found in API, fallback to URL slug extraction
+                console.log('Job not found in API, extracting from URL slug...');
+                extractFromSlug();
+                
+            } catch (error) {
+                console.error('Error fetching job data from API:', error);
+                console.log('Falling back to URL slug extraction...');
+                extractFromSlug();
+            }
+        }
+        
+        // Fallback function to extract job details from URL slug
+        function extractFromSlug() {
+            const slugParts = jobSlug.split('-');
+            console.log('Slug parts:', slugParts);
+            
+            if (slugParts.length >= 7) {
+                // Parse the slug structure: job-listings-{title}-{experience}-{jobType}-{company}-{location}-{id}
+                const title = slugParts[2]?.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) || 'Software Developer';
+                const experience = slugParts[3]?.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) || 'Mid Level';
+                const jobType = slugParts[4]?.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) || 'Full Time';
+                const company = slugParts[5]?.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) || 'Tech Company';
+                const location = slugParts[6]?.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) || 'Hyderabad';
+                
+                // Set job details from slug
+                document.getElementById('jobTitle').textContent = title;
+                document.getElementById('company').textContent = company;
+                document.getElementById('location').textContent = location;
+                document.getElementById('experienceLevel').textContent = experience;
+                document.getElementById('description').textContent = `Join our team as a ${title} at ${company}. This is a ${jobType} position in ${location}. We are looking for talented professionals to join our growing team and contribute to exciting projects.`;
+                
+                // Populate hidden form fields
+                const hiddenJobId = document.getElementById('jobId');
+                if (hiddenJobId) hiddenJobId.value = jobId;
+                
+                const hiddenJobTitle = document.getElementById('jobTitleHidden');
+                if (hiddenJobTitle) hiddenJobTitle.value = title;
+                
+                const hiddenCompany = document.getElementById('companyHidden');
+                if (hiddenCompany) hiddenCompany.value = company;
+                
+                console.log('Job details extracted from slug:', { title, company, location, experience, jobType });
+            } else {
+                // Final fallback to generic job details
+                document.getElementById('jobTitle').textContent = 'Software Developer';
+                document.getElementById('company').textContent = 'Tech Company';
+                document.getElementById('location').textContent = 'Hyderabad';
+                document.getElementById('experienceLevel').textContent = 'Mid Level';
+                document.getElementById('description').textContent = 'Join our team as a software developer and work on exciting projects.';
+                console.log('Using fallback job details');
+            }
+        }
+        
+        // Handle form submission
+        document.getElementById('applicationForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const errorDiv = document.getElementById('errorMessage');
+            const successDiv = document.getElementById('successMessage');
+            
+            // Hide previous messages
+            errorDiv.classList.add('hidden');
+            successDiv.classList.add('hidden');
+            
+            // Show loading state
+            submitBtn.textContent = 'Submitting...';
+            submitBtn.disabled = true;
+            
+            try {
+                const formData = new FormData(e.target);
+                
+                // Add job slug data
+                const slugParts = jobSlug.split('-');
+                formData.append('titleSlug', slugParts[2] || 'job');
+                formData.append('experienceSlug', slugParts[3] || 'level');
+                formData.append('jobTypeSlug', slugParts[4] || 'type');
+                formData.append('companySlug', slugParts[5] || 'company');
+                formData.append('citySlug', slugParts[6] || 'location');
+                
+                const response = await fetch(window.location.href, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`Application failed: ${response.statusText} - ${errorText}`);
+                }
+                
+                const result = await response.json();
+                
+                // Show success message
+                successDiv.querySelector('p').textContent = 'Application submitted successfully! We will contact you soon.';
+                successDiv.classList.remove('hidden');
+                
+                // Reset form
+                e.target.reset();
+                
+            } catch (error) {
+                console.error('Error submitting application:', error);
+                errorDiv.querySelector('p').textContent = error.message;
+                errorDiv.classList.remove('hidden');
+            } finally {
+                submitBtn.textContent = 'Submit Application';
+                submitBtn.disabled = false;
+            }
+        });
+        
+        // Load job details immediately on page load
+        loadJobDetails();
+    </script>
+</body>
+</html>
